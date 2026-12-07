@@ -1600,8 +1600,8 @@
             });
         }
 
-        function downloadShareCardImage() {
-            const canvasEl = document.getElementById('share-card-preview-canvas');
+        async function downloadShareCardImage() {
+            const canvasEl = document.getElementById('share-card-preview-canvas') || (currentShareFood ? await getShareCanvasForFood(currentShareFood) : null);
             if (!canvasEl) return;
             const link = document.createElement('a');
             link.download = `kinraidee-${Date.now()}.png`;
@@ -1649,6 +1649,28 @@
             return w;
         }
 
+        // ปุ่ม "แชร์ลง FB" หลังสุ่มเสร็จ: ข้ามหน้าต่างพรีวิว ไปเปิดหน้าโพสต์ Facebook ทันที
+        function quickShareToFacebook() {
+            const food = state.currentRandomFood || state.lastSoloWinner;
+            if (!food) {
+                showToast("กดสุ่มเมนูก่อนนะ แล้วค่อยแชร์ให้เพื่อน!", "warning");
+                return;
+            }
+            currentShareFood = food;
+            currentShareAspect = 'post';
+            syncPageTitleWithResult(food);
+            return shareCardToFacebook();
+        }
+
+        // เมื่อไม่ได้เปิดหน้าต่างพรีวิว (ไม่มี canvas บนหน้า) ให้วาดการ์ดลง canvas ชั่วคราวสำหรับเส้นทางสำรอง
+        async function getShareCanvasForFood(food) {
+            const existing = document.getElementById('share-card-preview-canvas');
+            if (existing) return existing;
+            const c = document.createElement('canvas');
+            try { await renderShareResultCardCanvas(c, food, currentShareAspect); } catch (e) { return null; }
+            return c;
+        }
+
         async function shareCardToFacebook() {
             if (!currentShareFood) return;
 
@@ -1667,7 +1689,7 @@
                 return;
             }
 
-            const canvasEl = document.getElementById('share-card-preview-canvas');
+            const canvasEl = await getShareCanvasForFood(currentShareFood);
             const caption = getShareCaptionText(currentShareFood);
             const file = await canvasToPngFile(canvasEl, 'kinraidee-fb-post.png');
 
@@ -3175,7 +3197,7 @@
                         <button type="button" onclick="app.closeBalloonPopup()" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-[#FFF9E6] text-[#7A5C48] border-2 border-[#FFD1E6] text-xs font-extrabold shadow-xs transition">
                             ปรับท็อปปิ้ง
                         </button>
-                        <button type="button" onclick="app.closeBalloonPopup(); app.openShareCardModal();" class="px-3.5 py-2 rounded-2xl btn-3d btn-3d-fb text-xs font-extrabold">
+                        <button type="button" onclick="app.closeBalloonPopup(); app.quickShareToFacebook();" class="px-3.5 py-2 rounded-2xl btn-3d btn-3d-fb text-xs font-extrabold">
                             <i class="fa-brands fa-facebook"></i> แชร์ลง FB
                         </button>
                         <button type="button" onclick="app.confirmBalloonToBasket()" class="px-4 py-2 rounded-2xl btn-3d btn-3d-pink text-xs font-extrabold">
@@ -3187,7 +3209,7 @@
                         <button type="button" onclick="app.closeBalloonPopup(); app.spinSoloWheel();" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-[#FFF9E6] text-[#7A5C48] border-2 border-[#FFD1E6] text-xs font-extrabold shadow-xs transition">
                             🔄 สุ่มใหม่
                         </button>
-                        <button type="button" onclick="app.closeBalloonPopup(); app.openShareCardModal();" class="px-3.5 py-2 rounded-2xl btn-3d btn-3d-fb text-xs font-extrabold">
+                        <button type="button" onclick="app.closeBalloonPopup(); app.quickShareToFacebook();" class="px-3.5 py-2 rounded-2xl btn-3d btn-3d-fb text-xs font-extrabold">
                             <i class="fa-brands fa-facebook"></i> แชร์ลง FB
                         </button>
                         <button type="button" onclick="app.closeBalloonPopup()" class="px-4 py-2 rounded-2xl btn-3d btn-3d-green text-xs font-extrabold">
@@ -3197,6 +3219,7 @@
                 }
             }
 
+            preloadShareManifest(); // โหลดรายชื่อเมนูที่มีหน้าแชร์ไว้ก่อน เพื่อให้กดแชร์ FB แล้วเปิดหน้าโพสต์ได้ทันที
             const wrap = overlay.querySelector('.balloon-popup-wrap');
             if (wrap) {
                 wrap.style.animation = 'none';
@@ -4202,6 +4225,7 @@
             downloadShareCardImage,
             nativeShareCardImage,
             shareCardToFacebook,
+            quickShareToFacebook,
             shareCardToInstagram,
             openMenuManager,
             filterMenuModal,
