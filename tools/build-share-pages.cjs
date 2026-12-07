@@ -13,6 +13,8 @@
  *   SITE_URL=https://your-domain.example/ node tools/build-share-pages.cjs
  *   (ถ้าเว็บอยู่ใต้ sub-path เช่น https://x.github.io/kinraidee-party/ ให้ใส่ path ให้ครบ)
  *
+ * รายการเมนูอ่านจาก menu-data.js
+ *
  * ต้องมี Playwright + Chromium (global) และฟอนต์ Noto Color Emoji ในเครื่อง
  */
 'use strict';
@@ -41,15 +43,13 @@ const CAT_LABELS = {
     isan: 'อาหารอีสาน', south: 'อาหารใต้', central: 'อาหารกลาง'
 };
 
-// ---------- 1) อ่านรายการเมนูจาก index.html (single source of truth) ----------
-function loadMenus(html) {
-    const start = html.indexOf('const INITIAL_FOOD_MENU = [');
-    const end = html.indexOf('function loadMenuLibrary');
-    if (start < 0 || end < 0) throw new Error('ไม่พบ INITIAL_FOOD_MENU / loadMenuLibrary ใน index.html');
-    const snippet = html.slice(start, end);
+// ---------- 1) อ่านรายการเมนูจาก menu-data.js (single source of truth) ----------
+const MENU_FILE = path.join(ROOT, 'menu-data.js');
+function loadMenus() {
     const ctx = {};
     vm.createContext(ctx);
-    vm.runInContext(`${snippet}\nresult = FULL_DEFAULT_DB.filter(m => isCleanMenu(m.name));`, ctx);
+    vm.runInContext(fs.readFileSync(MENU_FILE, 'utf8'), ctx, { filename: 'menu-data.js' });
+    vm.runInContext('result = FULL_DEFAULT_DB.filter(m => isCleanMenu(m.name));', ctx);
     return ctx.result;
 }
 
@@ -232,7 +232,7 @@ function patchIndexHtml(html) {
 // ---------- main ----------
 (async () => {
     const html = fs.readFileSync(INDEX_FILE, 'utf8');
-    const menus = loadMenus(html);
+    const menus = loadMenus();
 
     const seen = new Map();
     for (const m of menus) {

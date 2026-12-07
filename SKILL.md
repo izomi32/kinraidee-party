@@ -16,11 +16,12 @@ kinraidee-party / share-to-facebook
 | `og/default.jpg` | การ์ดกลาง ใช้กับลิงก์หน้าแรก |
 | `share/<id>.html` | หน้า landing มี OG tags ของเมนู แล้ว redirect เข้า `index.html?result=...` |
 | `share/manifest.json` | `{ "ชื่อเมนู": "id" }` — `id` = sha1(ชื่อเมนู) 10 ตัวแรก |
+| `menu-data.js` | **รายการเมนูทั้งหมด** (`INITIAL_FOOD_MENU`, `EXTRA_VARIATIONS`, `isCleanMenu`) — แก้เมนูที่ไฟล์นี้ไฟล์เดียว |
 | `tools/build-share-pages.cjs` | สคริปต์สร้างไฟล์ทั้งหมดข้างบน + อัปเดตบล็อก OG ใน `index.html` |
 | `tools/fonts/` | ฟอนต์ Prompt/Fredoka (SIL OFL) สำหรับเรนเดอร์รูป |
 
 ## When to Use
-- เพิ่ม/ลบ/แก้ชื่อ-emoji-ราคา-คำอธิบายเมนูใน `INITIAL_FOOD_MENU` / `EXTRA_VARIATIONS` → ต้อง build ใหม่
+- เพิ่ม/ลบ/แก้ชื่อ-emoji-ราคา-คำอธิบายเมนูใน `menu-data.js` → ต้อง build ใหม่ (ไม่ต้องแตะ `index.html`)
 - ย้ายโดเมน/เปลี่ยน path ที่ host เว็บ → build ใหม่ด้วย `SITE_URL` ใหม่ (og:image ต้องเป็น URL เต็ม)
 - แก้ดีไซน์การ์ดที่แสดงบน FB (ฟังก์ชัน `cardHtml` ในสคริปต์)
 - ดีบักกรณี "แชร์แล้วรูปไม่ขึ้น / รูปเก่า"
@@ -45,7 +46,7 @@ SITE_URL=https://your-domain.example/ node tools/build-share-pages.cjs
    ดาวน์โหลดรูปการ์ด + คัดลอกแคปชั่น แล้วเปิด facebook.com ให้แปะเอง
 
 ## Deploy (Firebase Hosting)
-- `firebase.json` ตั้ง `public: "."` และ ignore `tools/`, `*.md`, ไฟล์ซ่อน — ขึ้นเฉพาะ `index.html`, `style.css`, `og/`, `share/`
+- `firebase.json` ตั้ง `public: "."` และ ignore `tools/`, `*.md`, ไฟล์ซ่อน — ขึ้นเฉพาะ `index.html`, `style.css`, `menu-data.js`, `og/`, `share/`
 - ครั้งแรก: `firebase login` → `.firebaserc` ตั้ง default project เป็น `kinraidee-party` ไว้แล้ว (ข้าม `firebase use --add` ได้) → `firebase deploy --only hosting`
 - ตั้ง `SITE_URL` เป็นโดเมนที่ Firebase ให้ (`https://<project-id>.web.app/`) หรือ custom domain แล้ว build ใหม่ **ก่อน** deploy
 - `firebaseConfig` ใน `index.html` ตอนนี้เป็น placeholder (`aaa`) — ถ้าไม่ใส่ค่าจริง ห้อง/ตี้จะไม่ sync ข้ามเครื่อง ลิงก์ชวนเข้าตี้จะใช้ไม่ได้กับเพื่อน
@@ -53,7 +54,7 @@ SITE_URL=https://your-domain.example/ node tools/build-share-pages.cjs
 ## Key Features
 - โพสต์ FB เป็นรูปการ์ดผลสุ่มของเมนู + ลิงก์ ไม่ต้องแนบรูปเอง
 - ไม่มี backend/ฐานข้อมูลเพิ่ม — ไฟล์ static ล้วน (ดูแลง่าย backup ง่าย ผ่าน git)
-- รายการเมนูอ่านจาก `index.html` โดยตรง (single source of truth) ผ่าน `vm` — ใช้ `isCleanMenu` ตัวเดียวกับแอป
+- รายการเมนูอ่านจาก `menu-data.js` โดยตรง (single source of truth) ผ่าน `vm`; `index.html` โหลดไฟล์เดียวกันด้วย `<script src="menu-data.js">` (classic script จึงเปิดไฟล์ในเครื่องแบบ file:// ได้) — ใช้ `isCleanMenu` ตัวเดียวกับแอป
 - หน้า landing รับต่อเฉพาะ `room`/`group` จาก query (whitelist) ส่ง `result/emoji/cat` ของเมนูเอง
 - ไม่ใส่ `og:url` โดยตั้งใจ เพื่อไม่ให้ Facebook ใช้ canonical ตัด `?room=` ทิ้ง
 - ปุ่ม Instagram / Web Share (มือถือ) / บันทึกรูป ยังทำงานเหมือนเดิม
