@@ -46,7 +46,7 @@ SITE_URL=https://your-domain.example/ node tools/build-share-pages.cjs
 
 ## Deploy (Firebase Hosting)
 - `firebase.json` ตั้ง `public: "."` และ ignore `tools/`, `*.md`, ไฟล์ซ่อน — ขึ้นเฉพาะ `index.html`, `style.css`, `og/`, `share/`
-- ครั้งแรก: `firebase login` → `firebase use --add` (เลือก project) → `firebase deploy --only hosting`
+- ครั้งแรก: `firebase login` → `.firebaserc` ตั้ง default project เป็น `kinraidee-party` ไว้แล้ว (ข้าม `firebase use --add` ได้) → `firebase deploy --only hosting`
 - ตั้ง `SITE_URL` เป็นโดเมนที่ Firebase ให้ (`https://<project-id>.web.app/`) หรือ custom domain แล้ว build ใหม่ **ก่อน** deploy
 - `firebaseConfig` ใน `index.html` ตอนนี้เป็น placeholder (`aaa`) — ถ้าไม่ใส่ค่าจริง ห้อง/ตี้จะไม่ sync ข้ามเครื่อง ลิงก์ชวนเข้าตี้จะใช้ไม่ได้กับเพื่อน
 
