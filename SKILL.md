@@ -44,6 +44,12 @@ SITE_URL=https://your-domain.example/ node tools/build-share-pages.cjs
 4. **Fallback เดิม** (เมนูที่ผู้ใช้เพิ่มเอง, เปิดจาก localhost/blob/file, popup/manifest ล้มเหลว):
    ดาวน์โหลดรูปการ์ด + คัดลอกแคปชั่น แล้วเปิด facebook.com ให้แปะเอง
 
+## Deploy (Firebase Hosting)
+- `firebase.json` ตั้ง `public: "."` และ ignore `tools/`, `*.md`, ไฟล์ซ่อน — ขึ้นเฉพาะ `index.html`, `style.css`, `og/`, `share/`
+- ครั้งแรก: `firebase login` → `firebase use --add` (เลือก project) → `firebase deploy --only hosting`
+- ตั้ง `SITE_URL` เป็นโดเมนที่ Firebase ให้ (`https://<project-id>.web.app/`) หรือ custom domain แล้ว build ใหม่ **ก่อน** deploy
+- `firebaseConfig` ใน `index.html` ตอนนี้เป็น placeholder (`aaa`) — ถ้าไม่ใส่ค่าจริง ห้อง/ตี้จะไม่ sync ข้ามเครื่อง ลิงก์ชวนเข้าตี้จะใช้ไม่ได้กับเพื่อน
+
 ## Key Features
 - โพสต์ FB เป็นรูปการ์ดผลสุ่มของเมนู + ลิงก์ ไม่ต้องแนบรูปเอง
 - ไม่มี backend/ฐานข้อมูลเพิ่ม — ไฟล์ static ล้วน (ดูแลง่าย backup ง่าย ผ่าน git)
