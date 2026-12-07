@@ -49,6 +49,8 @@ SITE_URL=https://kinraidee-party.web.app/ node tools/build-share-pages.cjs
 2. ถ้าเมนูอยู่ใน manifest และเว็บเปิดผ่านโดเมนจริง → โมดอลโชว์พรีวิวโพสต์ FB (รูป `og/<id>.jpg`)
 3. ปุ่ม "โพสต์ลง Facebook" → เปิด `facebook.com/sharer/sharer.php?u=<share/<id>.html>&hashtag=#กินไรดี`
    (ในตี้จะพก `?room=&group=` ไปด้วย เพื่อให้เพื่อนกดแล้วเข้าห้องได้)
+   - ปุ่ม "แชร์ลง FB" ในป๊อปอัปผลสุ่ม เรียก `quickShareToFacebook()` → **ข้ามโมดอลพรีวิว** เปิดหน้าโพสต์ FB ทันที
+     (โหลด manifest ล่วงหน้าตอนป๊อปอัปผลสุ่มขึ้น เพื่อให้ `window.open` ไม่โดนบล็อก; ถ้าไม่มีโมดอลจะวาดการ์ดลง canvas ชั่วคราวให้ fallback)
 4. **Fallback เดิม** (เมนูที่ผู้ใช้เพิ่มเอง, เปิดจาก localhost/blob/file, popup/manifest ล้มเหลว):
    ดาวน์โหลดรูปการ์ด + คัดลอกแคปชั่น แล้วเปิด facebook.com ให้แปะเอง
 
