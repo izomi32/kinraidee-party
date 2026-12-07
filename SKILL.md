@@ -27,10 +27,17 @@ kinraidee-party / share-to-facebook
 - ดีบักกรณี "แชร์แล้วรูปไม่ขึ้น / รูปเก่า"
 
 ## How to Use
+ต้องมีโค้ดอยู่ในเครื่องก่อน (`git clone` / `git pull`) แล้วติดตั้ง Playwright ครั้งแรกครั้งเดียว:
 ```bash
-# ต้องมี Playwright + Chromium + ฟอนต์ Noto Color Emoji (สำหรับ emoji ในรูป)
-SITE_URL=https://your-domain.example/ node tools/build-share-pages.cjs
+npm install
+npx playwright install chromium
 ```
+จากนั้นสร้างรูป/หน้าแชร์ (ทุกครั้งที่แก้ `menu-data.js`):
+```bash
+SITE_URL=https://kinraidee-party.web.app/ node tools/build-share-pages.cjs
+```
+- ถ้าไม่ตั้ง `SITE_URL` จะใช้ค่า default เดียวกันนี้ (`npm run build:share` ก็ได้)
+- ฟอนต์ emoji ในรูป: Linux ใช้ Noto Color Emoji, Windows/macOS ใช้ emoji ของระบบ (หน้าตา emoji อาจต่างจากรูปที่ commit ไว้เล็กน้อย)
 - `SITE_URL` ต้องลงท้ายที่ root ของเว็บ (ถ้าอยู่ใต้ sub-path ให้ใส่ครบ เช่น `https://x.github.io/kinraidee-party/`)
   ค่า default คือ `https://kinraidee-party.web.app/` (ตรงกับ fallback ใน `getCleanWebBaseUrl()`) — **ตรวจให้ตรงกับโดเมนจริงก่อน deploy**
 - รันแล้ว commit ผลลัพธ์ (`og/`, `share/`, `index.html`) แล้ว deploy ทั้งโฟลเดอร์ขึ้น host เดิม

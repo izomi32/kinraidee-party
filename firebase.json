@@ -8,16 +8,28 @@
       "**/node_modules/**",
       "tools/**",
       "SKILL.md",
-      "*.md"
+      "*.md",
+      "package.json",
+      "package-lock.json"
     ],
     "headers": [
       {
         "source": "/share/**",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
       },
       {
         "source": "/og/**",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
       }
     ]
   }

@@ -1,0 +1,11 @@
+{
+  "name": "kinraidee-party",
+  "private": true,
+  "description": "กินไรดี? ตี้สั่งข้าว — static site (Firebase Hosting)",
+  "scripts": {
+    "build:share": "node tools/build-share-pages.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
