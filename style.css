@@ -1,0 +1,556 @@
+        /* ==========================================================================
+           กินไรดี? ตี้สั่งข้าว (Chubby Cat 3D Edition) - Consolidated Stylesheet
+           ========================================================================== */
+        :root {
+            --sky-top: #7EC8FF;
+            --sky-mid: #CBE8FF;
+            --pastel-purple: #E6DCFF;
+            --pastel-pink: #FFD6E8;
+            --card-bg: #FFFFFF;
+            --text-dark: #2D264B;
+            --text-muted: #6C6394;
+            --yellow-main: #FFE047;
+            --yellow-shadow: #E09F00;
+            --pink-main: #FF6B9D;
+            --pink-shadow: #C93B6B;
+            --blue-main: #4DA6FF;
+            --blue-shadow: #216EC2;
+            --green-main: #4CD964;
+            --green-shadow: #289E3D;
+            --purple-main: #9B6BFF;
+            --purple-shadow: #673AB7;
+        }
+
+        body {
+            font-family: 'Prompt', 'Kanit', sans-serif;
+            background: linear-gradient(180deg, #74C2FF 0%, #BCE2FF 36%, #E8DEFF 72%, #F5EBFF 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-3d {
+            font-family: 'Fredoka', 'Prompt', sans-serif;
+        }
+
+        /* 3D Pop Title Typography */
+        .title-3d-yellow {
+            color: #FFE64D;
+            -webkit-text-stroke: 2px #8B4B00;
+            text-shadow: 0 3px 0 #D98200, 0 6px 12px rgba(45, 38, 75, 0.22);
+            letter-spacing: 0.5px;
+        }
+
+        .title-3d-pink {
+            color: #FF77A9;
+            -webkit-text-stroke: 2px #7A1C42;
+            text-shadow: 0 3px 0 #C9346B, 0 6px 12px rgba(45, 38, 75, 0.22);
+        }
+
+        .title-3d-blue {
+            color: #5CE1E6;
+            -webkit-text-stroke: 1.5px #14497A;
+            text-shadow: 0 2px 0 #1B75BC;
+        }
+
+        /* Animations */
+        @keyframes float-cat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        .animate-float-cat {
+            animation: float-cat 2.8s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .sparkle-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes card-shake {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.03) rotate(-1.5deg); }
+            75% { transform: scale(1.03) rotate(1.5deg); }
+        }
+        .spinning-card {
+            animation: card-shake 0.14s infinite;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Bouncy Balloon Popup Animation */
+        @keyframes balloon-bounce-in {
+            0% {
+                opacity: 0;
+                transform: translateY(70px) scale(0.25) rotate(-8deg);
+            }
+            45% {
+                opacity: 1;
+                transform: translateY(-18px) scale(1.1) rotate(4deg);
+            }
+            70% {
+                transform: translateY(8px) scale(0.94) rotate(-2deg);
+            }
+            88% {
+                transform: translateY(-4px) scale(1.03) rotate(1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes balloon-float-sway {
+            0%, 100% {
+                transform: translateY(0px) rotate(-1.5deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(1.5deg);
+            }
+        }
+
+        .balloon-popup-wrap {
+            animation: balloon-bounce-in 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+        }
+
+        .balloon-body {
+            position: relative;
+            background: radial-gradient(circle at 30% 22%, #FFFFFF 0%, #FFF7FB 28%, #FFD6E8 72%, #FF9EC5 100%);
+            border: 4px solid #FFFFFF;
+            border-radius: 50% 50% 48% 48% / 54% 54% 46% 46%;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                inset -10px -14px 24px rgba(232, 67, 116, 0.22),
+                inset 10px 10px 20px rgba(255, 255, 255, 0.9),
+                0 18px 36px -6px rgba(45, 38, 75, 0.35),
+                0 6px 0 #F279A6;
+            animation: balloon-float-sway 3.2s ease-in-out 0.75s infinite;
+        }
+
+        .balloon-body::before {
+            content: '';
+            position: absolute;
+            top: 14%;
+            left: 18%;
+            width: 24px;
+            height: 12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            transform: rotate(-32deg);
+            pointer-events: none;
+        }
+
+        .balloon-knot {
+            width: 0;
+            height: 0;
+            margin: -2px auto 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 16px solid #FF85B3;
+            filter: drop-shadow(0 2px 0 #D94E82);
+        }
+
+        .balloon-string {
+            width: 34px;
+            height: 46px;
+            margin: -2px auto 0;
+            display: block;
+        }
+
+        /* Game Cards */
+        .game-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 3px solid #FFFFFF;
+            border-radius: 1.75rem;
+            box-shadow: 0 10px 25px -5px rgba(74, 59, 138, 0.14), 0 4px 0 rgba(212, 202, 245, 0.8);
+        }
+
+        .game-card-purple {
+            background: linear-gradient(145deg, #9C7BFF 0%, #7C52F5 100%);
+            border: 3px solid #B9A3FF;
+            border-radius: 1.75rem;
+            color: #FFFFFF;
+            box-shadow: 0 10px 22px -4px rgba(103, 58, 183, 0.3), 0 5px 0 #5B35B5;
+        }
+
+        .game-card-blue {
+            background: linear-gradient(145deg, #62B8FF 0%, #3A94F0 100%);
+            border: 3px solid #9AD2FF;
+            border-radius: 1.75rem;
+            color: #FFFFFF;
+            box-shadow: 0 10px 22px -4px rgba(33, 110, 194, 0.28), 0 5px 0 #236BB8;
+        }
+
+        .game-card-pink {
+            background: linear-gradient(145deg, #FFF2F7 0%, #FFE0EC 100%);
+            border: 3px solid #FFFFFF;
+            border-radius: 1.75rem;
+            box-shadow: 0 8px 20px -4px rgba(201, 59, 107, 0.14), 0 4px 0 #F5C4D7;
+        }
+
+        /* 3D Glossy Buttons */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+            border-radius: 1.15rem;
+            font-weight: 700;
+            position: relative;
+        }
+        .btn-3d:hover {
+            filter: brightness(1.04);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+        }
+
+        .btn-3d-green {
+            background: linear-gradient(180deg, #5CE673 0%, #38C952 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #229637, 0 6px 12px rgba(56, 201, 82, 0.3);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .btn-3d-green:active { box-shadow: 0 1px 0 #229637; }
+
+        .btn-3d-yellow {
+            background: linear-gradient(180deg, #FFE866 0%, #FFC82C 100%);
+            color: #5C3800;
+            box-shadow: 0 4px 0 #D49200, 0 6px 12px rgba(255, 200, 44, 0.35);
+        }
+        .btn-3d-yellow:active { box-shadow: 0 1px 0 #D49200; }
+
+        .btn-3d-pink {
+            background: linear-gradient(180deg, #FF7EB3 0%, #F24B8B 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #B8255E, 0 6px 12px rgba(242, 75, 139, 0.3);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .btn-3d-pink:active { box-shadow: 0 1px 0 #B8255E; }
+
+        .btn-3d-purple {
+            background: linear-gradient(180deg, #9F75FF 0%, #7B47F5 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #5325BD, 0 6px 12px rgba(123, 71, 245, 0.3);
+        }
+        .btn-3d-purple:active { box-shadow: 0 1px 0 #5325BD; }
+
+        .btn-3d-blue {
+            background: linear-gradient(180deg, #62B8FF 0%, #2B8CEE 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #1C66B5, 0 6px 12px rgba(43, 140, 238, 0.3);
+        }
+        .btn-3d-blue:active { box-shadow: 0 1px 0 #1C66B5; }
+
+        .btn-3d-fb {
+            background: linear-gradient(180deg, #2D88FF 0%, #1877F2 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #0F54B3, 0 6px 12px rgba(24, 119, 242, 0.32);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+        }
+        .btn-3d-fb:active { box-shadow: 0 1px 0 #0F54B3; }
+
+        .btn-3d-ig {
+            background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 #68218F, 0 6px 12px rgba(221, 42, 123, 0.32);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+        }
+        .btn-3d-ig:active { box-shadow: 0 1px 0 #68218F; }
+
+        /* Category Bubbles */
+        .category-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .cat-bubble {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.45rem 0.5rem;
+            border-radius: 1.1rem;
+            background: #F8F6FF;
+            border: 2px solid transparent;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            min-width: 68px;
+        }
+
+        .cat-bubble:hover {
+            transform: translateY(-3px);
+            background: #FFFFFF;
+            box-shadow: 0 6px 14px rgba(74, 59, 138, 0.12);
+        }
+
+        .cat-bubble.active {
+            background: #FFF9E6;
+            border-color: #FFC82C;
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 6px 14px rgba(255, 200, 44, 0.28);
+        }
+
+        .cat-circle {
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #FFFFFF;
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .cat-circle-all { background: linear-gradient(135deg, #9B6BFF 0%, #6F3FF5 100%); }
+        .cat-circle-noodle { background: linear-gradient(135deg, #FF759F 0%, #E84374 100%); }
+        .cat-circle-rice { background: linear-gradient(135deg, #FFD147 0%, #F59E0B 100%); }
+        .cat-circle-north { background: linear-gradient(135deg, #5CE673 0%, #28B843 100%); }
+        .cat-circle-isan { background: linear-gradient(135deg, #FF8A47 0%, #E8531E 100%); }
+        .cat-circle-south { background: linear-gradient(135deg, #4DC4FF 0%, #1E88E5 100%); }
+        .cat-circle-central { background: linear-gradient(135deg, #C07CFF 0%, #8E3FF2 100%); }
+
+        /* Sidebar Room List */
+        .room-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 0.7rem;
+            border-radius: 1.1rem;
+            border: 2px solid #EFEAFF;
+            background: #FAF8FF;
+            transition: all 0.18s ease;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+        }
+        .room-sidebar-item:hover {
+            background: #FFFFFF;
+            border-color: #B9A3FF;
+            transform: translateX(2px);
+        }
+        .room-sidebar-item.active-room {
+            background: #FFF9E6;
+            border-color: #FFC82C;
+            box-shadow: 0 4px 10px rgba(255, 200, 44, 0.22);
+        }
+        .room-sidebar-icon {
+            width: 2.3rem;
+            height: 2.3rem;
+            border-radius: 0.85rem;
+            background: linear-gradient(135deg, #FFE066 0%, #FFA94D 100%);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        /* Cute Cat Gacha Wheel */
+        .gacha-scene {
+            background: linear-gradient(180deg, #9EE2F5 0%, #C7F0FA 55%, #F4E9C8 100%);
+            border: 3px solid #7A5C48;
+            border-radius: 1.75rem;
+            padding: 1.15rem 0.75rem 1.35rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.75), 0 8px 20px rgba(45, 38, 75, 0.12);
+        }
+
+        .gacha-hanging-sign {
+            position: relative;
+            max-width: 270px;
+            margin: 12px auto 12px;
+            background: #FFF9ED;
+            border: 3px solid #7A5C48;
+            border-radius: 1rem;
+            padding: 8px 14px 10px;
+            box-shadow: 0 4px 0 #D8C7AE, 0 6px 12px rgba(122, 92, 72, 0.18);
+            text-align: center;
+            z-index: 10;
+        }
+        .gacha-hanging-sign::before,
+        .gacha-hanging-sign::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            width: 3px;
+            height: 15px;
+            background: #7A5C48;
+        }
+        .gacha-hanging-sign::before { left: 28px; }
+        .gacha-hanging-sign::after { right: 28px; }
+
+        .gacha-sign-badge {
+            display: inline-block;
+            background: #E85D68;
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 10px;
+            border-radius: 999px;
+            border: 1.5px solid #7A5C48;
+            margin-bottom: 3px;
+        }
+
+        .wheel-stage {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .wheel-stage { width: 315px; height: 315px; }
+        }
+
+        .wheel-rim {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            padding: 14px;
+            background: #FFFDF7;
+            border: 3.5px solid #7A5C48;
+            box-shadow: 0 0 28px rgba(255, 255, 255, 0.95), 0 8px 20px rgba(122, 92, 72, 0.25), inset 0 0 8px rgba(122, 92, 72, 0.15);
+            position: relative;
+        }
+
+        .wheel-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            display: block;
+            border: 2.5px solid #7A5C48;
+        }
+
+        .wheel-spinner-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 54px;
+            height: 54px;
+            margin-top: -27px;
+            margin-left: -27px;
+            border-radius: 9999px;
+            background: #FFFDF7;
+            border: 3px solid #7A5C48;
+            box-shadow: 0 3px 8px rgba(122, 92, 72, 0.3);
+            z-index: 15;
+            pointer-events: none;
+            transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.22, 1);
+        }
+
+        .wheel-needle-pointer {
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 68px;
+        }
+
+        .gacha-ribbon {
+            position: relative;
+            margin: -16px auto 12px;
+            width: 220px;
+            background: linear-gradient(180deg, #F06A78 0%, #DF5261 100%);
+            border: 2.5px solid #7A5C48;
+            border-radius: 0.75rem;
+            padding: 5px 14px;
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 13px;
+            text-align: center;
+            box-shadow: 0 4px 0 #A83844, 0 6px 12px rgba(122, 92, 72, 0.25);
+            z-index: 18;
+        }
+        .gacha-ribbon::before,
+        .gacha-ribbon::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            width: 22px;
+            height: 24px;
+            background: #C94250;
+            border: 2.5px solid #7A5C48;
+            z-index: -1;
+        }
+        .gacha-ribbon::before {
+            left: -14px;
+            border-radius: 6px 0 0 6px;
+            transform: skewY(12deg);
+        }
+        .gacha-ribbon::after {
+            right: -14px;
+            border-radius: 0 6px 6px 0;
+            transform: skewY(-12deg);
+        }
+
+        .paw-arcade-btn {
+            position: relative;
+            width: 112px;
+            height: 54px;
+            margin: 0 auto;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #FF707A 0%, #E54854 100%);
+            border: 3px solid #7A5C48;
+            box-shadow: 0 7px 0 #B5313C, 0 10px 0 #7A5C48, 0 14px 20px rgba(122, 92, 72, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .paw-arcade-btn::before {
+            content: '';
+            position: absolute;
+            inset: -7px -10px -13px -10px;
+            border-radius: 9999px;
+            background: #FFF7D6;
+            border: 3px solid #7A5C48;
+            z-index: -1;
+        }
+        .paw-arcade-btn:hover {
+            filter: brightness(1.04);
+        }
+        .paw-arcade-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #B5313C, 0 5px 0 #7A5C48, 0 6px 10px rgba(122, 92, 72, 0.25);
+        }
+        .paw-arcade-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* PromptPay QR Frame */
+        .promptpay-qr-box canvas,
+        .promptpay-qr-box img {
+            margin: 0 auto;
+            border-radius: 0.75rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.4); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb { background: #B8A8F8; border-radius: 9999px; }

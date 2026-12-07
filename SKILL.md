@@ -1,0 +1,62 @@
+# SKILL: kinraidee-party — Facebook share of random-menu result
+
+## Skill Name
+kinraidee-party / share-to-facebook
+
+## Description
+เว็บ "กินไรดี? ตี้สั่งข้าว" (static: `index.html` + `style.css`) สุ่มเมนูอาหาร เปิดตี้สั่งข้าว สรุปบิล QR พร้อมเพย์
+ส่วนนี้คือระบบ **กดแชร์ผลสุ่มลง Facebook ให้โพสต์แสดงเป็นรูปการ์ดผลสุ่ม + ลิงก์ไปเล่น**
+
+หลักการ: Facebook ไม่รัน JS ของหน้าเว็บ แต่อ่านรูปพรีวิวจาก `og:image` ของ URL ที่แชร์
+จึงสร้างไฟล์ static ต่อเมนูไว้ล่วงหน้า (ไม่ต้องมี backend):
+
+| ไฟล์ | หน้าที่ |
+|---|---|
+| `og/<id>.jpg` | การ์ดผลสุ่ม 1200x630 ของเมนูนั้น (รูปที่ FB แสดงในโพสต์) |
+| `og/default.jpg` | การ์ดกลาง ใช้กับลิงก์หน้าแรก |
+| `share/<id>.html` | หน้า landing มี OG tags ของเมนู แล้ว redirect เข้า `index.html?result=...` |
+| `share/manifest.json` | `{ "ชื่อเมนู": "id" }` — `id` = sha1(ชื่อเมนู) 10 ตัวแรก |
+| `tools/build-share-pages.cjs` | สคริปต์สร้างไฟล์ทั้งหมดข้างบน + อัปเดตบล็อก OG ใน `index.html` |
+| `tools/fonts/` | ฟอนต์ Prompt/Fredoka (SIL OFL) สำหรับเรนเดอร์รูป |
+
+## When to Use
+- เพิ่ม/ลบ/แก้ชื่อ-emoji-ราคา-คำอธิบายเมนูใน `INITIAL_FOOD_MENU` / `EXTRA_VARIATIONS` → ต้อง build ใหม่
+- ย้ายโดเมน/เปลี่ยน path ที่ host เว็บ → build ใหม่ด้วย `SITE_URL` ใหม่ (og:image ต้องเป็น URL เต็ม)
+- แก้ดีไซน์การ์ดที่แสดงบน FB (ฟังก์ชัน `cardHtml` ในสคริปต์)
+- ดีบักกรณี "แชร์แล้วรูปไม่ขึ้น / รูปเก่า"
+
+## How to Use
+```bash
+# ต้องมี Playwright + Chromium + ฟอนต์ Noto Color Emoji (สำหรับ emoji ในรูป)
+SITE_URL=https://your-domain.example/ node tools/build-share-pages.cjs
+```
+- `SITE_URL` ต้องลงท้ายที่ root ของเว็บ (ถ้าอยู่ใต้ sub-path ให้ใส่ครบ เช่น `https://x.github.io/kinraidee-party/`)
+  ค่า default คือ `https://kinraidee-party.web.app/` (ตรงกับ fallback ใน `getCleanWebBaseUrl()`) — **ตรวจให้ตรงกับโดเมนจริงก่อน deploy**
+- รันแล้ว commit ผลลัพธ์ (`og/`, `share/`, `index.html`) แล้ว deploy ทั้งโฟลเดอร์ขึ้น host เดิม
+- หลัง deploy: ทดสอบ/ล้างแคชด้วย Facebook Sharing Debugger (https://developers.facebook.com/tools/debug/)
+  โดยวาง `https://<โดเมน>/share/<id>.html` แล้วกด Scrape Again
+
+ฝั่งแอป (`index.html`):
+1. เปิดโมดอลแชร์ → `preloadShareManifest()` โหลด `share/manifest.json`
+2. ถ้าเมนูอยู่ใน manifest และเว็บเปิดผ่านโดเมนจริง → โมดอลโชว์พรีวิวโพสต์ FB (รูป `og/<id>.jpg`)
+3. ปุ่ม "โพสต์ลง Facebook" → เปิด `facebook.com/sharer/sharer.php?u=<share/<id>.html>&hashtag=#กินไรดี`
+   (ในตี้จะพก `?room=&group=` ไปด้วย เพื่อให้เพื่อนกดแล้วเข้าห้องได้)
+4. **Fallback เดิม** (เมนูที่ผู้ใช้เพิ่มเอง, เปิดจาก localhost/blob/file, popup/manifest ล้มเหลว):
+   ดาวน์โหลดรูปการ์ด + คัดลอกแคปชั่น แล้วเปิด facebook.com ให้แปะเอง
+
+## Key Features
+- โพสต์ FB เป็นรูปการ์ดผลสุ่มของเมนู + ลิงก์ ไม่ต้องแนบรูปเอง
+- ไม่มี backend/ฐานข้อมูลเพิ่ม — ไฟล์ static ล้วน (ดูแลง่าย backup ง่าย ผ่าน git)
+- รายการเมนูอ่านจาก `index.html` โดยตรง (single source of truth) ผ่าน `vm` — ใช้ `isCleanMenu` ตัวเดียวกับแอป
+- หน้า landing รับต่อเฉพาะ `room`/`group` จาก query (whitelist) ส่ง `result/emoji/cat` ของเมนูเอง
+- ไม่ใส่ `og:url` โดยตั้งใจ เพื่อไม่ให้ Facebook ใช้ canonical ตัด `?room=` ทิ้ง
+- ปุ่ม Instagram / Web Share (มือถือ) / บันทึกรูป ยังทำงานเหมือนเดิม
+
+## Additional Notes
+- รูปรวม ~20MB (285 เมนู × ~70KB) — ใส่ใน git ได้ แต่ถ้ากังวลเรื่องขนาด repo ให้ build ตอน deploy แทน
+- `window.open` ของปุ่ม FB ต้องอยู่ใน user gesture: โหลด manifest ล่วงหน้าตอนเปิดโมดอล เพื่อไม่ถูก popup blocker
+- เมนูที่ผู้ใช้เพิ่มเองไม่มีหน้าแชร์ (ชื่อไม่อยู่ใน manifest) จึงใช้ fallback แปะรูปเอง
+- Facebook cache ข้อมูลลิงก์ — ถ้าแก้รูป/ข้อความแล้วยังเห็นของเก่า ให้ Scrape Again ใน Sharing Debugger
+- ไม่มีข้อมูลผู้ป่วยหรือ secret ในโปรเจกต์นี้ (`firebaseConfig` ใน `index.html` เป็น placeholder)
+- ขั้นตอนทดสอบที่ใช้: Playwright จำลองโดเมน public (mock CDN) ตรวจ URL ของ sharer.php, พรีวิวรูป,
+  redirect ของ landing page, fallback ของเมนูเพิ่มเอง และ localhost
