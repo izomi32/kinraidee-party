@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 เหมียวสุ่มได้ &quot;ไข่เบเนดิกต์แฮมซอสฮอลแลนเดส&quot; 🍳 | กินไรดี? ตี้สั่งข้าว</title>
+<meta name="description" content="ไข่ลวกเยิ้มบนมัฟฟินและแฮม ซอสครีมหอม — กดลิงก์เพื่อสุ่มเมนูแข่งกัน หรือเปิดตี้สั่งข้าวกับเพื่อนได้เลย">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="กินไรดี? ตี้สั่งข้าว">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="🎉 เหมียวสุ่มได้ &quot;ไข่เบเนดิกต์แฮมซอสฮอลแลนเดส&quot; 🍳 | กินไรดี? ตี้สั่งข้าว">
+<meta property="og:description" content="ไข่ลวกเยิ้มบนมัฟฟินและแฮม ซอสครีมหอม — กดลิงก์เพื่อสุ่มเมนูแข่งกัน หรือเปิดตี้สั่งข้าวกับเพื่อนได้เลย">
+<meta property="og:image" content="https://kinraidee-party.web.app/og/9dab8ac406.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ผลสุ่มเมนู ไข่เบเนดิกต์แฮมซอสฮอลแลนเดส">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎉 เหมียวสุ่มได้ &quot;ไข่เบเนดิกต์แฮมซอสฮอลแลนเดส&quot; 🍳 | กินไรดี? ตี้สั่งข้าว">
+<meta name="twitter:description" content="ไข่ลวกเยิ้มบนมัฟฟินและแฮม ซอสครีมหอม — กดลิงก์เพื่อสุ่มเมนูแข่งกัน หรือเปิดตี้สั่งข้าวกับเพื่อนได้เลย">
+<meta name="twitter:image" content="https://kinraidee-party.web.app/og/9dab8ac406.jpg">
+<style>body{font-family:system-ui,'Prompt',sans-serif;background:#CFEAFF;color:#2D264B;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0;padding:16px}a{color:#E84374;font-weight:700}</style>
+</head>
+<body>
+<div><div style="font-size:64px">🍳</div>
+<h1 style="font-size:22px;margin:8px 0">ไข่เบเนดิกต์แฮมซอสฮอลแลนเดส</h1>
+<p>กำลังพาไปเล่น… <a id="go" href="../index.html">กดที่นี่ถ้าไม่ไปเอง</a></p></div>
+<script>
+(function () {
+  // ส่งต่อเข้าเกมพร้อมผลสุ่ม; รับต่อเฉพาะ room/group จาก query (กันพารามิเตอร์แปลกปลอม)
+  var food = {"name":"ไข่เบเนดิกต์แฮมซอสฮอลแลนเดส","emoji":"🍳","cat":"western"};
+  var incoming = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ['room', 'group'].forEach(function (k) { if (incoming.get(k)) out.set(k, incoming.get(k)); });
+  out.set('result', food.name);
+  if (food.emoji) out.set('emoji', food.emoji);
+  if (food.cat) out.set('cat', food.cat);
+  var target = '../index.html?' + out.toString() + location.hash;
+  document.getElementById('go').setAttribute('href', target);
+  location.replace(target);
+})();
+</script>
+</body>
+</html>

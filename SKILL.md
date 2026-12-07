@@ -16,7 +16,7 @@ kinraidee-party / share-to-facebook
 | `og/default.jpg` | การ์ดกลาง ใช้กับลิงก์หน้าแรก |
 | `share/<id>.html` | หน้า landing มี OG tags ของเมนู แล้ว redirect เข้า `index.html?result=...` |
 | `share/manifest.json` | `{ "ชื่อเมนู": "id" }` — `id` = sha1(ชื่อเมนู) 10 ตัวแรก |
-| `menu-data.js` | **รายการเมนูทั้งหมด** (`INITIAL_FOOD_MENU`, `EXTRA_VARIATIONS`, `isCleanMenu`) — แก้เมนูที่ไฟล์นี้ไฟล์เดียว |
+| `menu-data.js` | **รายการเมนูทั้งหมด** (`INITIAL_FOOD_MENU`, `EXTRA_VARIATIONS`, `WESTERN_MENU`, `isCleanMenu`) — แก้เมนูที่ไฟล์นี้ไฟล์เดียว |
 | `tools/build-share-pages.cjs` | สคริปต์สร้างไฟล์ทั้งหมดข้างบน + อัปเดตบล็อก OG ใน `index.html` |
 | `tools/fonts/` | ฟอนต์ Prompt/Fredoka (SIL OFL) สำหรับเรนเดอร์รูป |
 
@@ -54,6 +54,15 @@ SITE_URL=https://kinraidee-party.web.app/ node tools/build-share-pages.cjs
 4. **Fallback เดิม** (เมนูที่ผู้ใช้เพิ่มเอง, เปิดจาก localhost/blob/file, popup/manifest ล้มเหลว):
    ดาวน์โหลดรูปการ์ด + คัดลอกแคปชั่น แล้วเปิด facebook.com ให้แปะเอง
 
+## เพิ่มหมวดอาหารใหม่ (ตัวอย่าง: `western` = อาหารฝรั่ง 64 เมนูจานใหญ่)
+หมวด (`cat`) ถูก hardcode หลายจุด ต้องแก้ให้ครบ:
+1. `menu-data.js` — เพิ่มเมนู `cat: "<id>"` แล้วรวมเข้า `FULL_DEFAULT_DB`
+2. `index.html` — `CAT_LABELS`, ปุ่มวงล้อเดี่ยว (`solo-cat-btn`), ฟองหมวด (`cat-bubble`), `<select>` 2 จุดในคลังเมนู (เพิ่มเมนู + กรอง)
+3. `style.css` — สี `.cat-circle-<id>`
+4. `tools/build-share-pages.cjs` — `CAT_LABELS` แล้วรัน build ใหม่
+5. ผู้ใช้เดิมมีคลังเมนูใน `localStorage` (`kinraidee_menu_lib_v2`) จึงไม่เห็นเมนูใหม่เอง — `loadMenuLibrary()` เติม `WESTERN_MENU` ให้ครั้งเดียวต่อเครื่อง
+   (flag `kinraidee_seed_western_v1`; ไม่แตะเมนูที่ผู้ใช้เพิ่ม/ลบ) หมวดใหม่รอบหน้าให้ใช้ seed key ใหม่ แบบเดียวกัน
+
 ## Deploy (Firebase Hosting)
 - `firebase.json` ตั้ง `public: "."` และ ignore `tools/`, `*.md`, ไฟล์ซ่อน — ขึ้นเฉพาะ `index.html`, `style.css`, `menu-data.js`, `og/`, `share/`
 - ครั้งแรก: `firebase login` → `.firebaserc` ตั้ง default project เป็น `kinraidee-party` ไว้แล้ว (ข้าม `firebase use --add` ได้) → `firebase deploy --only hosting`
@@ -69,7 +78,7 @@ SITE_URL=https://kinraidee-party.web.app/ node tools/build-share-pages.cjs
 - ปุ่ม Instagram / Web Share (มือถือ) / บันทึกรูป ยังทำงานเหมือนเดิม
 
 ## Additional Notes
-- รูปรวม ~20MB (285 เมนู × ~70KB) — ใส่ใน git ได้ แต่ถ้ากังวลเรื่องขนาด repo ให้ build ตอน deploy แทน
+- รูปรวม ~25MB (349 เมนู × ~70KB) — ใส่ใน git ได้ แต่ถ้ากังวลเรื่องขนาด repo ให้ build ตอน deploy แทน
 - `window.open` ของปุ่ม FB ต้องอยู่ใน user gesture: โหลด manifest ล่วงหน้าตอนเปิดโมดอล เพื่อไม่ถูก popup blocker
 - เมนูที่ผู้ใช้เพิ่มเองไม่มีหน้าแชร์ (ชื่อไม่อยู่ใน manifest) จึงใช้ fallback แปะรูปเอง
 - Facebook cache ข้อมูลลิงก์ — ถ้าแก้รูป/ข้อความแล้วยังเห็นของเก่า ให้ Scrape Again ใน Sharing Debugger

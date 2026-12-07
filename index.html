@@ -280,6 +280,7 @@
                                 <button type="button" onclick="app.setSoloCategory('isan')" data-solocat="isan" class="solo-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-[#7A5C48] border border-[#D8C7AE]">🌶️ อีสาน</button>
                                 <button type="button" onclick="app.setSoloCategory('south')" data-solocat="south" class="solo-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-[#7A5C48] border border-[#D8C7AE]">🌴 ใต้</button>
                                 <button type="button" onclick="app.setSoloCategory('central')" data-solocat="central" class="solo-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-[#7A5C48] border border-[#D8C7AE]">🍲 กลาง</button>
+                                <button type="button" onclick="app.setSoloCategory('western')" data-solocat="western" class="solo-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-[#7A5C48] border border-[#D8C7AE]">🥩 ฝรั่ง</button>
                             </div>
 
                             <div class="wheel-stage">
@@ -523,6 +524,10 @@
                                         <button type="button" onclick="app.setCategory('central')" class="cat-bubble" data-cat="central">
                                             <span class="cat-circle cat-circle-central">🍲</span>
                                             <span class="text-[11px] font-bold text-[#2D264B]">อาหารกลาง</span>
+                                        </button>
+                                        <button type="button" onclick="app.setCategory('western')" class="cat-bubble" data-cat="western">
+                                            <span class="cat-circle cat-circle-western">🥩</span>
+                                            <span class="text-[11px] font-bold text-[#2D264B]">อาหารฝรั่ง</span>
                                         </button>
                                     </div>
                                 </div>
@@ -903,8 +908,11 @@
             north: "🏔️ อาหารเหนือ",
             isan: "🌶️ อาหารอีสาน",
             south: "🌴 อาหารใต้",
-            central: "🍲 อาหารกลาง"
+            central: "🍲 อาหารกลาง",
+            western: "🥩 อาหารฝรั่ง"
         };
+
+        const WESTERN_SEED_KEY = 'kinraidee_seed_western_v1';
 
         function loadMenuLibrary() {
             try {
@@ -912,7 +920,15 @@
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        return parsed.filter(m => isCleanMenu(m.name));
+                        const lib = parsed.filter(m => isCleanMenu(m.name));
+                        // ผู้ใช้เดิมมีคลังเก่าใน localStorage: เติมเมนูอาหารฝรั่งให้ครั้งเดียว (ไม่ยุ่งกับเมนูที่เพิ่ม/ลบเอง)
+                        if (!localStorage.getItem(WESTERN_SEED_KEY)) {
+                            const have = new Set(lib.map(m => m.name));
+                            WESTERN_MENU.forEach(m => { if (!have.has(m.name) && isCleanMenu(m.name)) lib.push({ ...m }); });
+                            localStorage.setItem(WESTERN_SEED_KEY, '1');
+                            saveMenuLibrary(lib);
+                        }
+                        return lib;
                     }
                 }
             } catch (e) {}
@@ -3683,6 +3699,7 @@
                                 <option value="isan">🌶️ อาหารอีสาน</option>
                                 <option value="south">🌴 อาหารใต้</option>
                                 <option value="central">🍲 อาหารกลาง</option>
+                                <option value="western">🥩 อาหารฝรั่ง</option>
                             </select>
                         </div>
                         <button onclick="app.addMenuToLibrary()" class="w-full py-2 btn-3d btn-3d-yellow text-xs">เพิ่มเมนูเข้าคลังเลย</button>
@@ -3698,6 +3715,7 @@
                             <option value="isan" ${filterCat === 'isan' ? 'selected' : ''}>🌶️ อาหารอีสาน</option>
                             <option value="south" ${filterCat === 'south' ? 'selected' : ''}>🌴 อาหารใต้</option>
                             <option value="central" ${filterCat === 'central' ? 'selected' : ''}>🍲 อาหารกลาง</option>
+                            <option value="western" ${filterCat === 'western' ? 'selected' : ''}>🥩 อาหารฝรั่ง</option>
                         </select>
                     </div>
 

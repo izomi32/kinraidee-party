@@ -326,6 +326,7 @@
         .cat-circle-isan { background: linear-gradient(135deg, #FF8A47 0%, #E8531E 100%); }
         .cat-circle-south { background: linear-gradient(135deg, #4DC4FF 0%, #1E88E5 100%); }
         .cat-circle-central { background: linear-gradient(135deg, #C07CFF 0%, #8E3FF2 100%); }
+        .cat-circle-western { background: linear-gradient(135deg, #FF6B6B 0%, #C92A2A 100%); }
 
         /* Sidebar Room List */
         .room-sidebar-item {

@@ -40,7 +40,8 @@ if (!/^https?:\/\//.test(SITE_URL)) {
 
 const CAT_LABELS = {
     noodle: 'เมนูเส้น', rice: 'ข้าวตามสั่ง', north: 'อาหารเหนือ',
-    isan: 'อาหารอีสาน', south: 'อาหารใต้', central: 'อาหารกลาง'
+    isan: 'อาหารอีสาน', south: 'อาหารใต้', central: 'อาหารกลาง',
+    western: 'อาหารฝรั่ง'
 };
 
 // ---------- 1) อ่านรายการเมนูจาก menu-data.js (single source of truth) ----------
